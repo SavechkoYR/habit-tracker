@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Habits</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>📋 Усі звички</h2>
+
+    <table>
+        <tr>
+            <th>Назва</th>
+            <th>Опис</th>
+            <th>Повторення</th>
+        </tr>
+
+        <tr th:each="habit : ${habits}">
+            <td th:text="${habit.title}"></td>
+            <td th:text="${habit.description}"></td>
+            <td th:text="${habit.frequency}"></td>
+        </tr>
+    </table>
+
+    <h3>➕ Додати звичку</h3>
+
+    <form action="/habits-page" method="post">
+        <input name="title" placeholder="Title"/>
+        <input name="description" placeholder="Description"/>
+
+        <select name="frequency">
+            <option value="DAILY">Щоденно</option>
+            <option value="WEEKLY">Щотижнево</option>
+        </select>
+
+        <input name="userId" placeholder="User ID"/>
+
+        <button type="submit">Зберегти</button>
+    </form>
+
+    <a href="/">⬅ Назад</a>
+
+</div>
+
+</body>
+</html>

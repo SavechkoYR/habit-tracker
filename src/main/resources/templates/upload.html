@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="uk-UA">
+<head>
+    <title>Завантажити CSV</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>📤 Завантажити CSV файл</h2>
+
+    <form method="post" action="/upload" enctype="multipart/form-data">
+        <input type="file" name="file"/>
+        <button type="submit">Завантажити</button>
+    </form>
+
+    <a href="/">⬅ Назад</a>
+
+</div>
+
+</body>
+</html>
